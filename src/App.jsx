@@ -3,6 +3,7 @@ import SearchBar from "./components/SearchBar";
 import { getWeather } from "./services/weather";
 import WeatherCard from "./components/WeatherCard";
 import WeatherSkeleton from "./components/WeatherSkeleton";
+import WeatherChart from "./components/WeatherChart";
 
 function App() {
   const [weatherList, setWeatherList] = useState([]);
@@ -59,6 +60,7 @@ function App() {
           </button>
         </div>
       )}
+      {weatherList.length > 1 && <WeatherChart data={weatherList} />}
     </div>
   );
 }
