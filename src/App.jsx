@@ -1,6 +1,8 @@
 import { useState } from "react";
 import SearchBar from "./components/SearchBar";
 import { getWeather } from "./services/weather";
+import WeatherCard from "./components/WeatherCard";
+import WeatherSkeleton from "./components/WeatherSkeleton";
 
 function App() {
   const [weather, setWeather] = useState(null);
@@ -28,17 +30,10 @@ function App() {
 
       <SearchBar onSearch={handleSearch} />
 
-      {loading && <p className="text-center mt-6">Loading weather...</p>}
-
+      {loading && <WeatherSkeleton />}
       {error && <p className="text-center text-red-400 mt-6">{error}</p>}
 
-      {weather && (
-        <div className="mt-8 text-center">
-          <h2 className="text-2xl font-bold">{weather.name}</h2>
-          <p className="text-xl">{weather.main.temp}°C</p>
-          <p className="text-slate-300">{weather.weather[0].description}</p>
-        </div>
-      )}
+      {weather && <WeatherCard data={weather} />}
     </div>
   );
 }

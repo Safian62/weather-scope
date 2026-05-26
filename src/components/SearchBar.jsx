@@ -1,16 +1,16 @@
-import { useState } from "react"
+import { useState } from "react";
 
 export default function SearchBar({ onSearch }) {
-  const [city, setCity] = useState("")
+  const [city, setCity] = useState("");
 
   const handleSubmit = (e) => {
-    e.preventDefault()
+    e.preventDefault();
 
-    if (!city.trim()) return
+    if (!city.trim()) return;
 
-    onSearch(city)
-    setCity("")
-  }
+    onSearch(city);
+    setCity("");
+  };
 
   return (
     <form
@@ -24,11 +24,9 @@ export default function SearchBar({ onSearch }) {
         className="px-4 py-3 rounded-lg bg-slate-800 border border-slate-700 w-72 outline-none"
       />
 
-      <button
-        className="px-6 py-3 bg-blue-600 hover:bg-blue-700 rounded-lg font-medium"
-      >
+      <button className="px-6 py-3 cursor-pointer bg-blue-600 hover:bg-blue-700 rounded-lg font-medium">
         Search
       </button>
     </form>
-  )
+  );
 }

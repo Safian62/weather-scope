@@ -6,7 +6,7 @@ export const getWeather = async (city) => {
   if (!city) throw new Error("City is required");
 
   const res = await fetch(
-    `${BASE_URL}?q=${city}&appid=${API_KEY}&units=metric`,
+    `${BASE_URL}?q=${city}&appid=${API_KEY}&units=metric`
   );
 
   if (!res.ok) {
