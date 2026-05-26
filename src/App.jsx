@@ -11,36 +11,57 @@ function App() {
   const [loading, setLoading] = useState(false);
 
   const handleSearch = async (city) => {
+    const cleanedCity = city.trim().toLowerCase();
+
+    setError("");
+
+    if (!cleanedCity) {
+      setError("Please enter a city name");
+      return;
+    }
+
+    if (!/^[a-zA-Z\s]+$/.test(cleanedCity)) {
+      setError("Please enter a valid city name (letters only)");
+      return;
+    }
+
+    const alreadyExists = weatherList.find(
+      (item) => item.name.toLowerCase() === cleanedCity,
+    );
+
+    if (alreadyExists) {
+      setError("City already added");
+      return;
+    }
+
     try {
       setLoading(true);
-      setError("");
-      if (!city.trim()) {
-        setError("Please enter a valid city name");
-        return;
-      }
-      const data = await getWeather(city);
 
-      // avoid duplicates
-      const alreadyExists = weatherList.find(
-        (item) => item.name.toLowerCase() === data.name.toLowerCase(),
-      );
+      const data = await getWeather(cleanedCity);
 
-      if (alreadyExists) {
-        setError("City already added");
+      if (!data || !data.name) {
+        setError("Invalid city data received");
         return;
       }
 
       setWeatherList((prev) => [...prev, data]);
     } catch (err) {
-      if (err.message.includes("Failed")) {
-        setError("Weather service is temporarily unavailable. Try again.");
+      const msg = err?.message?.toLowerCase();
+
+      if (msg.includes("city not found")) {
+        setError("City not found. Please try a valid city name.");
+      } else if (msg.includes("invalid api key")) {
+        setError("API key issue. Please check configuration.");
+      } else if (msg.includes("network") || msg.includes("fetch")) {
+        setError("Network error. Please check your internet.");
       } else {
-        setError(err.message);
+        setError("Something went wrong. Try again.");
       }
     } finally {
       setLoading(false);
     }
   };
+
   return (
     <div className="min-h-screen bg-slate-950 text-white px-4 py-6">
       <div className="max-w-5xl mx-auto">
@@ -52,7 +73,8 @@ function App() {
         {error && <p className="text-center text-red-400 mt-6">{error}</p>}
         {weatherList.length === 0 && !loading && !error && (
           <div className="text-center text-slate-400 mt-10">
-            Search a city to view weather data 🌍
+            Search a city to view live weather and compare multiple locations
+            🌍{" "}
           </div>
         )}
         {weatherList.length > 0 && (
